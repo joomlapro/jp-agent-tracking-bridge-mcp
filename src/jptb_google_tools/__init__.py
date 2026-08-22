@@ -16,8 +16,20 @@ from __future__ import annotations
 
 import json
 import os
+import sys
 import urllib.error
 import urllib.request
+import warnings
+
+# The mcp library's FastMCP `Settings` model declares a `lifespan` field whose
+# annotation references `FastMCP[...]` before it is defined
+# (mcp/server/fastmcp/server.py). Pydantic therefore emits a harmless
+# IncompleteFieldDefinitionWarning at import time. It is upstream (not our code)
+# and cosmetic (lifespan defaults to None), so suppress it.
+warnings.filterwarnings(
+    "ignore",
+    message=r"Field 'lifespan' has an incomplete definition",
+)
 
 from mcp.server.fastmcp import FastMCP
 
@@ -231,8 +243,43 @@ def ga4_resolve(measurement_id: str | None = None, connection_id: str | None = N
     return _call("ga4.resolve", {"measurement_id": measurement_id} if measurement_id else None, connection_id, session_token)
 
 
+_BANNER = """\
+  JPro Studio
+------------------
+
+JP Agent Tracking Bridge MCP
+
+Google Analytics + Tag Manager
+for AI Agents
+
+\u2713 MCP server ready
+\u2713 Secure Google OAuth
+\u2713 No service account required
+
+Waiting for MCP client...
+"""
+
+
+def _banner() -> None:
+    # Human-readable output goes to stderr so stdout stays reserved for the
+    # MCP stdio JSON-RPC protocol. Reconfigure stderr to UTF-8 so the check
+    # marks render on any console.
+    try:
+        sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+    except (AttributeError, ValueError):
+        pass
+    print(_BANNER, file=sys.stderr, flush=True)
+
+
 def main() -> None:
-    mcp.run()
+    _banner()
+    try:
+        mcp.run()
+    except KeyboardInterrupt:
+        # Normal user-requested shutdown (Ctrl+C / SIGINT). anyio has already
+        # unwound its event loop; print a short note and exit cleanly.
+        print("\nJP Agent Tracking Bridge MCP stopped.", file=sys.stderr, flush=True)
+        sys.exit(0)
 
 
 if __name__ == "__main__":

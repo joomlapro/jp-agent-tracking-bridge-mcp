@@ -2,6 +2,12 @@
 
 All notable changes to the JP Agent Tracking Bridge MCP are documented here.
 
+## [0.1.1] — 2026-08-21
+
+- Add a startup banner (printed to stderr; stdout stays reserved for MCP protocol).
+- Suppress an upstream pydantic `IncompleteFieldDefinitionWarning` (mcp Settings `lifespan` field).
+- Graceful Ctrl+C / SIGINT shutdown: no traceback, short "stopped" message.
+
 ## [0.1.0] — 2026-08-21
 
 First public beta release.
