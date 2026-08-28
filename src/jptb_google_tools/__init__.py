@@ -46,7 +46,14 @@ mcp = FastMCP(
         "Google Tag Manager + Google Analytics via the customer's own OAuth "
         "connection (no service account). All write operations target the "
         "customer's configured container; NEVER alter unrelated GTM resources. "
-        "gtm_publish_version must ONLY be called after explicit user approval."
+        "gtm_publish_version must ONLY be called after explicit user approval. "
+        "GA4 realtime has minutes-scale latency: an empty run_realtime_report "
+        "is NOT proof an event was dropped. Never declare an event dropped "
+        "before waiting at least 5 minutes after the last browser event AND "
+        "confirming realtime is live with a unique direct /g/collect canary "
+        "hit. Never add a Custom HTML tag that calls gtag('event','<same-name>') "
+        "- it re-pushes to dataLayer and causes infinite recursion. See "
+        "docs/GA4-LATENCY.md for the full verification checklist."
     ),
 )
 
@@ -227,7 +234,13 @@ def ga4_list_data_streams(property_id: str, connection_id: str | None = None, se
 
 @mcp.tool()
 def ga4_run_realtime_report(property_id: str, report: dict, connection_id: str | None = None, session_token: str | None = None) -> dict:
-    """Run a GA4 realtime report (read-only). report = {dimensions:[{name}], metrics:[{name}], ...}."""
+    """Run a GA4 realtime report (read-only). report = {dimensions:[{name}], metrics:[{name}], ...}.
+
+    IMPORTANT: realtime has minutes-scale ingestion latency. An empty result is
+    NOT proof an event was dropped. Wait at least 5 minutes after the last event
+    and/or calibrate with a unique direct /g/collect canary hit before concluding.
+    See docs/GA4-LATENCY.md.
+    """
     return _call("ga4.run_realtime_report", {"property_id": property_id, "report": report}, connection_id, session_token)
 
 

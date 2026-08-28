@@ -2,6 +2,14 @@
 
 All notable changes to the JP Agent Tracking Bridge MCP are documented here.
 
+## [Unreleased]
+
+- Add `docs/GA4-LATENCY.md` and latency guidance in the MCP `instructions` and
+  the `ga4_run_realtime_report` docstring: GA4 realtime is minutes-slow, so
+  wait ≥5 minutes (or calibrate with a direct `/g/collect` canary hit) before
+  declaring an event dropped. Also documents the Custom HTML `gtag('event',
+  same-name)` recursion footgun and the "one loader per measurement id" rule.
+
 ## [0.1.1] — 2026-08-21
 
 - Add a startup banner (printed to stderr; stdout stays reserved for MCP protocol).
