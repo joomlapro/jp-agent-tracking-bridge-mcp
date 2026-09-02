@@ -2,11 +2,15 @@
 
 Register the JP Agent Tracking Bridge MCP once, then point it at a customer job.
 
-## 1. Install (once)
+## 1. Optional manual check
 
 ```bash
 uvx --from 'git+https://github.com/joomlapro/jp-agent-tracking-bridge-mcp.git' jptb-google-tools
 ```
+
+This starts the server, so it intentionally stays open while waiting for Hermes. Once
+the startup banner appears, the setup is complete; press **Ctrl+C** before continuing.
+You can skip this check because Hermes starts the same command automatically.
 
 ## 2. Register in Hermes
 

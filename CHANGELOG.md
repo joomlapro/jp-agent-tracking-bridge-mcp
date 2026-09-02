@@ -10,6 +10,14 @@ All notable changes to the JP Agent Tracking Bridge MCP are documented here.
   declaring an event dropped. Also documents the Custom HTML `gtag('event',
   same-name)` recursion footgun and the "one loader per measurement id" rule.
 
+## [0.1.2] — 2026-09-02
+
+- Make the startup banner explicitly confirm that installation is complete.
+- Explain that a manually started MCP server intentionally stays open while waiting
+  for its client, and that MCP clients normally manage the process automatically.
+- Document the standalone `uv tool install` command for users who want installation
+  to return directly to the prompt.
+
 ## [0.1.1] — 2026-08-21
 
 - Add a startup banner (printed to stderr; stdout stays reserved for MCP protocol).

@@ -32,12 +32,22 @@ The agent never sees your Google tokens, your client secret, or any encryption k
 5. **Talk to the agent normally** — it inspects and configures tracking, and asks before
    publishing anything to GTM.
 
-## Installation
+## Start or install
 
-Install the MCP server once:
+This command downloads and starts the MCP server:
 
 ```bash
 uvx --from 'git+https://github.com/joomlapro/jp-agent-tracking-bridge-mcp.git' jptb-google-tools
+```
+
+The process intentionally stays open while the server waits for its MCP client. If you
+run it manually to verify the setup, press **Ctrl+C** after the startup banner appears.
+Your MCP client normally starts and stops this command for you.
+
+For a standalone installation that returns to the prompt, use:
+
+```bash
+uv tool install 'git+https://github.com/joomlapro/jp-agent-tracking-bridge-mcp.git'
 ```
 
 Then register it in your agent. See `docs/HERMES.md`, `docs/CLAUDE.md`, or `docs/CODEX.md`

@@ -265,11 +265,13 @@ JP Agent Tracking Bridge MCP
 Google Analytics + Tag Manager
 for AI Agents
 
+\u2713 Installation complete.
 \u2713 MCP server ready
 \u2713 Secure Google OAuth
 \u2713 No service account required
 
-Waiting for MCP client...
+Waiting for MCP client. This window stays open while the server is running.
+Started manually? Press Ctrl+C, then continue with MCP client setup.
 """
 
 
